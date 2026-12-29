@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bnifcc27u5ltt"]
+
+[ext_resource type="Script" uid="uid://bb5ng2pjy6v47" path="res://player/ennemie.gd" id="1_0p5jl"]
+[ext_resource type="Texture2D" uid="uid://dqmwhmslcw4ad" path="res://Art/Cube.png" id="2_bdcn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_luxw1"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0p5jl"]
+size = Vector2(32, 32)
+
+[node name="Ennemie" type="Node2D" unique_id=382208428 groups=["Ennemie"]]
+script = ExtResource("1_0p5jl")
+vitesse = 100.0
+
+[node name="The_ennemie" type="CharacterBody2D" parent="." unique_id=1637625874]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The_ennemie" unique_id=2052027747]
+shape = SubResource("RectangleShape2D_luxw1")
+
+[node name="Sprite2D" type="Sprite2D" parent="The_ennemie" unique_id=1763690446]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("2_bdcn3")
+
+[node name="Area2D" type="Area2D" parent="The_ennemie" unique_id=2052922317 groups=["Ennemie"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The_ennemie/Area2D" unique_id=1895981799]
+shape = SubResource("RectangleShape2D_0p5jl")
+
+[node name="left" type="Marker2D" parent="." unique_id=52624881]
+
+[node name="right" type="Marker2D" parent="." unique_id=739791040]
