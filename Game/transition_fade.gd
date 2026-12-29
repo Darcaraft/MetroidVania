@@ -14,7 +14,6 @@ func update_size() -> void:
 
 func fade_out() -> void:
 	get_tree().paused = true
-
 	var tween = create_tween()
 	tween.tween_property($Sprite2D, "modulate:a", 1.0, 1.0)
 	await tween.finished
