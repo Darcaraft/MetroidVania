@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bl7cgefwgv3sg"]
+
+[ext_resource type="Script" uid="uid://ct8ov0dfu0d8s" path="res://Game/game.gd" id="1_1r4le"]
+[ext_resource type="PackedScene" uid="uid://flvyc705y43w" path="res://player/player.tscn" id="1_bk3v5"]
+[ext_resource type="PackedScene" uid="uid://dqfvtbgx1r55r" path="res://Scene/scene_teste_1.tscn" id="3_7raqb"]
+[ext_resource type="PackedScene" uid="uid://d150feqlso574" path="res://Game/transition_fade.tscn" id="4_jcm6v"]
+
+[node name="Game" type="Node2D" unique_id=250555205]
+script = ExtResource("1_1r4le")
+
+[node name="Player" parent="." unique_id=1022067452 instance=ExtResource("1_bk3v5")]
+
+[node name="Scene_teste1" parent="." unique_id=322462672 instance=ExtResource("3_7raqb")]
+
+[node name="TransitionFade" parent="." unique_id=1036849028 instance=ExtResource("4_jcm6v")]

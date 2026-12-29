@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bwh6jnx8flxvd"]
+
+[ext_resource type="Script" uid="uid://bliyjlji0l05a" path="res://Scene/main_scene.gd" id="1_j4qrl"]
+[ext_resource type="Texture2D" uid="uid://dqmwhmslcw4ad" path="res://Art/Cube.png" id="2_31fxm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_06yma"]
+texture = ExtResource("2_31fxm")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_31fxm"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_06yma")
+
+[node name="Main_Scene" type="Node2D" unique_id=322462672 groups=["Scene"]]
+script = ExtResource("1_j4qrl")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2004166754]
+tile_set = SubResource("TileSet_31fxm")

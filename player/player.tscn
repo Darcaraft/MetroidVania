@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://flvyc705y43w"]
+
+[ext_resource type="Script" uid="uid://c4lw2r87drys0" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Texture2D" uid="uid://buimuc6pkq8jb" path="res://icon.svg" id="2_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cbw1kyprpgkwr" path="res://player/camera_player.tscn" id="3_g1dw6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ht8eu"]
+radius = 36.0
+height = 124.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1022067452]
+script = ExtResource("1_oul6g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=67205239]
+scale = Vector2(0.546875, 1)
+texture = ExtResource("2_rkbax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=398718927]
+shape = SubResource("CapsuleShape2D_ht8eu")
+
+[node name="CameraPlayer" parent="." unique_id=1999613137 instance=ExtResource("3_g1dw6")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1530720572 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1832147820]
+shape = SubResource("CapsuleShape2D_ht8eu")

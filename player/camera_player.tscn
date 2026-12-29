@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cbw1kyprpgkwr"]
+
+[ext_resource type="Script" uid="uid://cbw8px7f1lj8e" path="res://player/camera_player.gd" id="1_7lf6k"]
+
+[node name="CameraPlayer" type="Camera2D" unique_id=1999613137]
+position_smoothing_enabled = true
+script = ExtResource("1_7lf6k")
