@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bptdtg6wquggg"]
+
+[ext_resource type="Texture2D" uid="uid://dqmwhmslcw4ad" path="res://Art/Cube.png" id="1_2e3ur"]
+[ext_resource type="Texture2D" uid="uid://bgdlar4kmlec0" path="res://Art/Cube vert.png" id="2_6lbh3"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1231406245]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1567038481]
+offset_right = 752.0
+offset_bottom = 40.0
+value = 49.0
+nine_patch_stretch = true
+texture_under = ExtResource("1_2e3ur")
+texture_progress = ExtResource("2_6lbh3")

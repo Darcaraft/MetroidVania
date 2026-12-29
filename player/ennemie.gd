@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var vitesse : float
+@export var strongess : float
 
 var cible: Marker2D
 
@@ -26,3 +27,12 @@ func launch(vecter: Vector2):
 	$The_ennemie.velocity += vecter * 5
 	$The_ennemie.move_and_slide()
 		
+
+
+
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.launching(global_position)
+		body.hurt(strongess)

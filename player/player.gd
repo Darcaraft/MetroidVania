@@ -1,8 +1,19 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -500.0
+const MAX_SPEED = 350.0
+const JUMP_VELOCITY = -550.0
+
+var jump_cut = 0.2
+var jump_queuing = false
+var coyote_jump = false
+var coyote_time = 0.2
+var speed = 0
+var life = 100
+
+
+func _ready() -> void:
+	update_life()
 
 
 func _physics_process(delta: float) -> void:
@@ -10,18 +21,45 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
+	var was_on_ground = is_on_floor()
+	var fall_speed = velocity.y
+	
+	
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+		else:
+			if velocity.y > 0:
+				jump_queuing = true
+				await get_tree().create_timer(0.1).timeout
+				jump_queuing = false
+				if coyote_jump == true:
+					launch()
+			
+			
+	if Input.is_action_just_released("jump"):
+		if velocity.y < 0:
+			velocity.y *= jump_cut
+	
+	
+	
 	var direction := Input.get_axis("left", "right")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * speed 
+		if speed < MAX_SPEED:
+			speed += 20
 		$Sprite2D.flip_h = direction < 0
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x *= 0.9
+		speed = 0
 
 	move_and_slide()
+	
+	if not was_on_ground and is_on_floor() and fall_speed  > 100:
+		_on_landing()
+	if was_on_ground and not is_on_floor():
+		_on_leaving_ground()
+	
 	if Input.is_action_just_pressed("attack"):
 		attack()
 func attack():
@@ -38,3 +76,25 @@ func attack():
 func launch():
 		velocity.y = JUMP_VELOCITY
 		move_and_slide()
+		
+
+func launching(ennemie_position: Vector2) -> void:
+	var direction := ennemie_position.direction_to(global_position)
+	velocity = direction * 400
+	velocity.y -= 250 
+	
+
+func _on_landing():
+	if jump_queuing == true:
+		velocity.y = JUMP_VELOCITY
+		move_and_slide()
+func _on_leaving_ground():
+	coyote_jump = true
+	await get_tree().create_timer(coyote_time).timeout
+	coyote_jump = false
+
+func update_life():
+	$HUD/TextureProgressBar.value = life
+func hurt(value):
+	life -= value
+	update_life()

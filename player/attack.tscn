@@ -1,22 +1,17 @@
 [gd_scene format=3 uid="uid://0uvdtnwhw8n1"]
 
 [ext_resource type="Script" uid="uid://prrr58u23v15" path="res://player/attack.gd" id="1_62ovl"]
-[ext_resource type="Texture2D" uid="uid://r3un8lcns00q" path="res://Art/cube violet.png" id="1_qbsvv"]
 
 [node name="Attack" type="Node2D" unique_id=670358172]
 script = ExtResource("1_62ovl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=163818333]
+collision_layer = 3
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2061710688]
 position = Vector2(-22, -1)
 rotation = 0.021172497
 polygon = PackedVector2Array(-5, 45, -68.28192, 26.519466, -67.74173, -21.477495, -8, -44, -1, -1)
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=165404739]
-modulate = Color(1, 1, 1, 0.21176471)
-position = Vector2(-55.5, -3.9999998)
-scale = Vector2(2.46875, 1.8750002)
-texture = ExtResource("1_qbsvv")
-
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

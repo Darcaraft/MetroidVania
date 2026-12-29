@@ -13,6 +13,7 @@ func update_size() -> void:
 	$Sprite2D.position = taille_ecran / 2
 
 func fade_out() -> void:
+	update_size()
 	get_tree().paused = true
 	var tween = create_tween()
 	tween.tween_property($Sprite2D, "modulate:a", 1.0, 1.0)

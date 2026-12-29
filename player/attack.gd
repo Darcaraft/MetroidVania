@@ -19,6 +19,7 @@ func attack():
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Ennemie"):
+		print("dete")
 		if $Area2D.rotation_degrees == -90:
 			get_parent().launch()
 		var coord_y = area.global_position.y - $Area2D.global_position.y
@@ -26,3 +27,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 		area.get_parent().get_parent().launch(Vector2(coord_x,coord_y))
 		
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ennemie"):
+		print("dete")
+		if $Area2D.rotation_degrees == -90:
+			get_parent().launch()
+		var coord_y = body.global_position.y - $Area2D.global_position.y
+		var coord_x = body.global_position.x - $Area2D.global_position.x
+
+		body.get_parent().launch(Vector2(coord_x,coord_y))

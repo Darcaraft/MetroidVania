@@ -4,28 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://bgdlar4kmlec0" path="res://Art/Cube vert.png" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://cbw1kyprpgkwr" path="res://player/camera_player.tscn" id="3_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://0uvdtnwhw8n1" path="res://player/attack.tscn" id="4_yw30f"]
+[ext_resource type="PackedScene" uid="uid://bptdtg6wquggg" path="res://player/hud.tscn" id="5_qjkh3"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ht8eu"]
-radius = 22.0
-height = 84.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qjkh3"]
+radius = 16.0
+height = 32.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1022067452]
+[node name="Player" type="CharacterBody2D" unique_id=1022067452 groups=["player"]]
+floor_stop_on_slope = false
 script = ExtResource("1_oul6g")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=67205239]
-position = Vector2(8.940697e-07, 0.5000038)
-scale = Vector2(1.4374999, 2.59375)
+position = Vector2(8.940697e-07, 9.536743e-07)
 texture = ExtResource("2_g1dw6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=398718927]
-shape = SubResource("CapsuleShape2D_ht8eu")
+position = Vector2(0, 0.5)
+shape = SubResource("CapsuleShape2D_qjkh3")
 
 [node name="CameraPlayer" parent="." unique_id=1999613137 instance=ExtResource("3_g1dw6")]
 zoom = Vector2(1.5, 1.5)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1530720572 groups=["player"]]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1832147820]
-shape = SubResource("CapsuleShape2D_ht8eu")
-
 [node name="Attack" parent="." unique_id=670358172 instance=ExtResource("4_yw30f")]
+
+[node name="HUD" parent="." unique_id=1231406245 instance=ExtResource("5_qjkh3")]
