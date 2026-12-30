@@ -8,7 +8,7 @@ const WALL_JUMP = 400
 var jump_cut = 0.2
 var jump_queuing = false
 var coyote_jump = false
-var coyote_time = 0.22
+var coyote_time = 0.1
 var life = 100
 var power = 1
 var temps_wall_jump := 0.01
@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		if is_on_wall() and not is_on_floor() and velocity.y > 0:
-			velocity += get_gravity() * slide_speed * delta
+			velocity.y = 50
 		else:
 			velocity += get_gravity() * delta
 
@@ -41,13 +41,13 @@ func _physics_process(delta: float) -> void:
 			temps_wall_jump = 0.0
 		else:
 			if velocity.y > 0:
+				if coyote_jump == true:
+					launch()
 				jump_queuing = true
 				await get_tree().create_timer(0.1).timeout
 				jump_queuing = false
-				if coyote_jump == true:
-					launch()
-			
-			
+
+
 	if Input.is_action_just_released("jump"):
 		if velocity.y < 0:
 			velocity.y *= jump_cut
@@ -61,34 +61,38 @@ func _physics_process(delta: float) -> void:
 	elif temps_recule <= 0:
 		var direction := Input.get_axis("left", "right")
 		if direction:
+			$AnimatedSprite2D.play("Walk")
 			velocity.x = move_toward(velocity.x, MAX_SPEED * direction, 20)
-			$Sprite2D.flip_h = direction < 0
+			$AnimatedSprite2D.flip_h = direction < 0
 		elif is_on_floor():
 			velocity.x = 0.0
+			$AnimatedSprite2D.play("Idle")
 		else: 
 			velocity.x *= 0.8
+	
+	
+	if Input.is_action_just_pressed("attack"):
+		attack()
+	move_and_slide()
 	
 	if not was_on_ground and is_on_floor() and fall_speed  > 100:
 		_on_landing()
 	if was_on_ground and not is_on_floor():
 		_on_leaving_ground()
-	
-	if Input.is_action_just_pressed("attack"):
-		attack()
-	move_and_slide()
 func attack():
 	if Input.is_action_pressed("up"):
 		$Attack/Area2D.rotation_degrees = 90
 	elif Input.is_action_pressed("down"):
 		$Attack/Area2D.rotation_degrees = -90
 	else:
-		if $Sprite2D.flip_h == true:
+		if $AnimatedSprite2D.flip_h == true:
 			$Attack/Area2D.rotation_degrees = 0
-		elif $Sprite2D.flip_h == false:
+		elif $AnimatedSprite2D.flip_h == false:
 			$Attack/Area2D.rotation_degrees = 180
 	$Attack.attack()
 func launch():
 		velocity.y = JUMP_VELOCITY
+		move_and_slide()
 
 		
 
