@@ -5,16 +5,15 @@ const MAX_SPEED = 350.0
 const JUMP_VELOCITY = -550.0
 const WALL_JUMP = 400
 
-var jump_cut = 0.5
+var jump_cut = 0.2
 var jump_queuing = false
 var coyote_jump = false
-var coyote_time = 0.2
-var speed = 0
+var coyote_time = 0.22
 var life = 100
-var recule = false
 var power = 1
-var temps_wall_jump := 0.4
+var temps_wall_jump := 0.01
 var slide_speed = 0.2
+var temps_recule := 0.4
 
 
 func _ready() -> void:
@@ -39,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		elif is_on_wall() and not is_on_floor():
 			velocity.y = JUMP_VELOCITY
 			velocity.x = get_wall_normal().x * WALL_JUMP
-			temps_wall_jump = 0.15
+			temps_wall_jump = 0.0
 		else:
 			if velocity.y > 0:
 				jump_queuing = true
@@ -53,22 +52,21 @@ func _physics_process(delta: float) -> void:
 		if velocity.y < 0:
 			velocity.y *= jump_cut
 
+	if temps_recule > 0:
+		temps_recule -= delta
 	
 	
 	if temps_wall_jump > 0:
 		temps_wall_jump -= delta
-	else:
+	elif temps_recule <= 0:
 		var direction := Input.get_axis("left", "right")
 		if direction:
-			velocity.x = direction * speed
-			if speed < MAX_SPEED:
-				speed += 20
+			velocity.x = move_toward(velocity.x, MAX_SPEED * direction, 20)
 			$Sprite2D.flip_h = direction < 0
-		else:
-			velocity.x *= 0.9
-			speed = 0
-
-	move_and_slide()
+		elif is_on_floor():
+			velocity.x = 0.0
+		else: 
+			velocity.x *= 0.8
 	
 	if not was_on_ground and is_on_floor() and fall_speed  > 100:
 		_on_landing()
@@ -77,6 +75,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("attack"):
 		attack()
+	move_and_slide()
 func attack():
 	if Input.is_action_pressed("up"):
 		$Attack/Area2D.rotation_degrees = 90
@@ -90,20 +89,22 @@ func attack():
 	$Attack.attack()
 func launch():
 		velocity.y = JUMP_VELOCITY
-		move_and_slide()
+
 		
 
 func launching(ennemie_position: Vector2) -> void:
-	var direction := ennemie_position.direction_to(global_position)
-	velocity = direction * 400
-	velocity.y -= 250 
-	move_and_slide()
+	var direction = sign(global_position.x - ennemie_position.x)
+	velocity.y = -300 
+	velocity.x = direction * 300
+	temps_recule = 0.4
+	hit_stop()
+
 	
 
 func _on_landing():
 	if jump_queuing == true:
 		velocity.y = JUMP_VELOCITY
-		move_and_slide()
+
 func _on_leaving_ground():
 	coyote_jump = true
 	await get_tree().create_timer(coyote_time).timeout
@@ -114,3 +115,8 @@ func update_life():
 func hurt(value):
 	life -= value
 	update_life()
+
+func hit_stop(duree: float = 0.1) -> void:
+	Engine.time_scale = 0.06
+	await get_tree().create_timer(duree, true, false, true).timeout
+	Engine.time_scale = 1.0
