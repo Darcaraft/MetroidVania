@@ -25,5 +25,4 @@ func fade_in() -> void:
 	await get_tree().create_timer(0.7).timeout
 	var tween = create_tween()
 	tween.tween_property($Sprite2D, "modulate:a", 0.0, 1.0)
-	await get_tree().create_timer(0.2).timeout
 	get_tree().paused = false
