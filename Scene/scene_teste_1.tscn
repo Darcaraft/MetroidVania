@@ -16,7 +16,7 @@ scale = Vector2(8.130064, 9.581006)
 next_scene = "uid://baxw1t0xhvjy6"
 
 [node name="SpawnPoint" parent="." index="2" unique_id=456361971 instance=ExtResource("3_cgrx7")]
-position = Vector2(287, 40)
+position = Vector2(400, 36)
 
 [node name="Transition2" parent="." index="3" unique_id=1753634438 instance=ExtResource("2_kmc6o")]
 position = Vector2(-1063, 187.00002)
@@ -26,7 +26,7 @@ next_scene = "uid://baxw1t0xhvjy6"
 "Numéro" = 1
 
 [node name="SpawnPoint2" parent="." index="4" unique_id=991373571 instance=ExtResource("3_cgrx7")]
-position = Vector2(-922, 201)
+position = Vector2(-1004, 195)
 numero = 1
 
 [node name="Ennemie" parent="." index="5" unique_id=129881509 instance=ExtResource("4_6433y")]

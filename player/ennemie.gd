@@ -3,7 +3,8 @@ extends Node2D
 @export var vitesse : float
 @export var strongess : float
 
-var cible: Marker2D
+var cible: Marker2D 
+var life: float = 3
 
 
 func _ready() -> void:
@@ -28,7 +29,11 @@ func launch(vecter: Vector2):
 	$The_ennemie.move_and_slide()
 		
 
-
+func hurt(power):
+	if life > 0:
+		life -= power
+		if life <= 0:
+			die()
 
 
 
@@ -36,3 +41,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.launching(global_position)
 		body.hurt(strongess)
+
+func die():
+	queue_free()

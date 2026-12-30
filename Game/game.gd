@@ -12,8 +12,8 @@ var nume
 
 func _ready() -> void:
 	update_actual_scene()
-	actual_scene.get_node("Transition").change_scene.connect(begin_transaction, CONNECT_DEFERRED)
 	$TransitionFade.fade.connect(change_scene)
+	connect_transition()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

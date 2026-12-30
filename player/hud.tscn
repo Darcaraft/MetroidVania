@@ -6,9 +6,12 @@
 [node name="HUD" type="CanvasLayer" unique_id=1231406245]
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1567038481]
-offset_right = 752.0
-offset_bottom = 40.0
+offset_left = 21.0
+offset_top = 26.0
+offset_right = 773.0
+offset_bottom = 66.0
 value = 49.0
+rounded = true
 nine_patch_stretch = true
 texture_under = ExtResource("1_2e3ur")
 texture_progress = ExtResource("2_6lbh3")
