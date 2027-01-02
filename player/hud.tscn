@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://bptdtg6wquggg"]
 
-[ext_resource type="Texture2D" uid="uid://dqmwhmslcw4ad" path="res://Art/Cube.png" id="1_2e3ur"]
-[ext_resource type="Texture2D" uid="uid://bgdlar4kmlec0" path="res://Art/Cube vert.png" id="2_6lbh3"]
+[ext_resource type="Texture2D" uid="uid://dkb1w5dogx536" path="res://Art/Life bar.png" id="1_2e3ur"]
+[ext_resource type="Texture2D" uid="uid://ce6y5w1ph8rns" path="res://Art/Life bar red.png" id="2_6lbh3"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1231406245]
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1567038481]
+texture_filter = 1
 offset_left = 21.0
 offset_top = 26.0
-offset_right = 773.0
+offset_right = 249.0
 offset_bottom = 66.0
 value = 49.0
 rounded = true

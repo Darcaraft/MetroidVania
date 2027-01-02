@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://hpryxjaal1l8" path="res://Art/Tileset/Tileset simple revers.png" id="4_4kvl3"]
 [ext_resource type="Texture2D" uid="uid://chiyweie8yi42" path="res://Art/Tileset/Tileset detail.png" id="4_lee88"]
 [ext_resource type="Texture2D" uid="uid://deskt003uxme2" path="res://Art/Tileset/Tileset simple.png" id="5_1d8q1"]
+[ext_resource type="Texture2D" uid="uid://ni8yjqw8fsow" path="res://Art/Tileset/Palette props.png" id="5_lttqn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4kvl3"]
 texture = ExtResource("4_lee88")
@@ -625,10 +626,25 @@ use_texture_padding = false
 7:18/0 = 0
 6:18/0 = 0
 2:18/0 = 0
+14:18/0 = 0
+18:16/0 = 0
+20:11/0 = 0
+22:1/0 = 0
+6:20/0 = 0
+15:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lee88"]
+texture = ExtResource("5_lttqn")
+0:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:0/0 = 0
+2:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_4kvl3"]
 tile_size = Vector2i(2, 2)
 sources/0 = SubResource("TileSetAtlasSource_lttqn")
+sources/2 = SubResource("TileSetAtlasSource_lee88")
 
 [node name="Main_Scene" type="Node2D" unique_id=322462672 groups=["Scene"]]
 script = ExtResource("1_j4qrl")
@@ -644,6 +660,11 @@ tile_set = SubResource("TileSet_31fxm")
 
 [node name="Frontdetail" type="TileMapLayer" parent="." unique_id=987522688]
 texture_filter = 1
+tile_set = SubResource("TileSet_4kvl3")
+
+[node name="Frontdetail2" type="TileMapLayer" parent="." unique_id=2930841]
+texture_filter = 1
+scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_4kvl3")
 
 [node name="Ultrafront" type="TileMapLayer" parent="." unique_id=1768175822]

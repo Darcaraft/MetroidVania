@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const MAX_SPEED = 350.0
+const MAX_SPEED = 370.0
 const JUMP_VELOCITY = -550.0
 const WALL_JUMP = 400
 
